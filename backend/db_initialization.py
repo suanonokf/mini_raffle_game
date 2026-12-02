@@ -62,17 +62,48 @@ class DatabaseInitialization:
 
     def get_campaign(self,campaign_id):
         conn=self.get_db()
-        cursor=conn.execute("SELECT * FROM campaigns WHERE campaign_id = ?", (campaign_id,)).fetchone()
+        campaign=conn.execute("SELECT * FROM campaigns WHERE campaign_id = ?", (campaign_id,)).fetchone()
+        conn.commit()
         conn.close()
-        return cursor
+        return campaign
 
     def get_campaign_prizes(self,campaign_id):
         conn = self.get_db()
-        cursor=conn.execute(
+        prizes=conn.execute(
         "SELECT name, stock FROM prizes WHERE campaign_id = ?", (campaign_id,)
         ).fetchall()
+        conn.commit()
         conn.close
-        return cursor
+        return prizes
+
+
+    def get_prizes_details(self,campaign_id):
+        conn = self.get_db()
+        prizes_details=conn.execute(
+        "SELECT * FROM prizes WHERE campaign_id = ? AND stock > 0", (campaign_id,)
+        ).fetchall()
+        conn.commit()
+        conn.close
+        return prizes_details
+
+
+    def get_already_played(self,campaign_id,phone):
+        conn = self.get_db()
+        player = conn.execute("SELECT player_id FROM players WHERE campaign_id=? AND phone_number=?",(campaign_id,phone)).fetchone()
+        conn.commit()
+        conn.close()
+        return player
+
+    def update_prize_stock(self,campaign_id,prize_id):
+        conn = self.get_db()
+        conn.execute("UPDATE prizes SET stock=stock-1 WHERE prize_id=? AND campaign_id=?",(prize_id,campaign_id))
+        conn.commit()
+        conn.close()
+
+    def add_players(self,campaign_id,name,phone,prize_id):
+        conn =self.get_db()
+        conn.execute("INSERT INTO players (campaign_id, name, phone, prize_id) VALUES (?, ?, ?, ?)",
+        (campaign_id, name, phone, prize_id),)
 
 
 # db=DatabaseInitialization("YSB")
