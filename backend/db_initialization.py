@@ -59,6 +59,25 @@ class DatabaseInitialization:
             conn.execute("INSERT INTO prizes (campaign_id, name, stock, gain_probability) VALUES (?, ?, ?, ?)",(campaign_id,name,stock,prob))
         conn.commit()
         conn.close()
+
+    def get_campaign(self,campaign_id):
+        conn=self.get_db()
+        cursor=conn.execute("SELECT * FROM campaigns WHERE campaign_id = ?", (campaign_id,)).fetchone()
+        conn.close()
+        return cursor
+
+    def get_campaign_prizes(self,campaign_id):
+        conn = self.get_db()
+        cursor=conn.execute(
+        "SELECT name, stock FROM prizes WHERE campaign_id = ?", (campaign_id,)
+        ).fetchall()
+        conn.close
+        return cursor
+
+
+# db=DatabaseInitialization("YSB")
+# db.create_db()
+# db.fill_db()
         
 
     
