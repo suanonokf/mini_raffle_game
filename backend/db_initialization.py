@@ -89,7 +89,7 @@ class DatabaseInitialization:
 
     def get_already_played(self,campaign_id,phone):
         conn = self.get_db()
-        player = conn.execute("SELECT player_id FROM players WHERE campaign_id=? AND phone_number=?",(campaign_id,phone)).fetchone()
+        player = conn.execute("SELECT name FROM players WHERE campaign_id=? AND phone_number=?",(campaign_id,phone)).fetchone()
         conn.commit()
         conn.close()
         return player
@@ -102,11 +102,13 @@ class DatabaseInitialization:
 
     def add_players(self,campaign_id,name,phone,prize_id):
         conn =self.get_db()
-        conn.execute("INSERT INTO players (campaign_id, name, phone, prize_id) VALUES (?, ?, ?, ?)",
+        conn.execute("INSERT INTO players (campaign_id, name, phone_number, prize_id) VALUES (?, ?, ?, ?)",
         (campaign_id, name, phone, prize_id),)
+        conn.commit()
+        conn.close()
 
 
-# db=DatabaseInitialization("YSB")
+db=DatabaseInitialization("YSB")
 # db.create_db()
 # db.fill_db()
         
