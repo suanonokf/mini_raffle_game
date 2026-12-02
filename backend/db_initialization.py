@@ -94,6 +94,28 @@ class DatabaseInitialization:
         conn.close()
         return player
 
+    def get_campaign_stats(self, campaign_id):
+        conn = self.get_db()
+        
+        total_participations = conn.execute(
+            "SELECT COUNT(*) FROM players WHERE campaign_id = ?", (campaign_id,)
+        ).fetchone()[0]
+
+        total_wins = conn.execute(
+            "SELECT COUNT(*) FROM players WHERE campaign_id = ? AND prize_id IS NOT NULL", (campaign_id,)
+        ).fetchone()[0]
+
+        prizes_stock = conn.execute(
+            "SELECT name, stock FROM prizes WHERE campaign_id = ?", (campaign_id,)
+        ).fetchall()
+        
+        conn.close()
+        return {
+            "total_participations": total_participations,
+            "total_wins": total_wins,
+            "prizes_stock": prizes_stock
+        }
+
     def update_prize_stock(self,campaign_id,prize_id):
         conn = self.get_db()
         conn.execute("UPDATE prizes SET stock=stock-1 WHERE prize_id=? AND campaign_id=?",(prize_id,campaign_id))
