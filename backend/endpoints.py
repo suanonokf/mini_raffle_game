@@ -27,7 +27,7 @@ def play(campaign_id):
     
     already = db.get_already_played(campaign_id,phone)
     if already:
-        return jsonify({"error":"You have already played"})
+        return jsonify({"error":"You have already played today"})
 
     prizes = db.get_prizes_details(campaign_id)
 

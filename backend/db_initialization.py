@@ -29,7 +29,8 @@ class DatabaseInitialization:
                 name TEXT NOT NULL,
                 phone_number TEXT UNIQUE NOT NULL,
                 campaign_id INTEGER  NOT NULL REFERENCES campaigns(campaign_id),
-                prize_id INTEGER REFERENCES prizes(prize_id)
+                prize_id INTEGER REFERENCES prizes(prize_id),
+                played_on TEXT NOT NULL DEFAULT (date('now'))
                 );
             """
         )
@@ -89,7 +90,7 @@ class DatabaseInitialization:
 
     def get_already_played(self,campaign_id,phone):
         conn = self.get_db()
-        player = conn.execute("SELECT name FROM players WHERE campaign_id=? AND phone_number=?",(campaign_id,phone)).fetchone()
+        player = conn.execute("SELECT name FROM players WHERE campaign_id=? AND phone_number=? AND played_on = date('now')",(campaign_id,phone)).fetchone()
         conn.commit()
         conn.close()
         return player
@@ -130,7 +131,7 @@ class DatabaseInitialization:
         conn.close()
 
 
-db=DatabaseInitialization("YSB")
+# db=DatabaseInitialization("YSB")
 # db.create_db()
 # db.fill_db()
         
