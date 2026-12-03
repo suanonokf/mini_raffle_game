@@ -131,9 +131,9 @@ class DatabaseInitialization:
         conn.close()
 
 
-# db=DatabaseInitialization("YSB")
-# db.create_db()
-# db.fill_db()
+db=DatabaseInitialization("YSB")
+db.create_db()
+db.fill_db()
         
 
     
