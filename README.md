@@ -27,9 +27,9 @@ The backend is fully implemented and includes:
     - `prizes`: Stores prizes associated with campaigns, including stock and gain probability.
     - `players`: Stores participants, their associated campaign, and the prize won (if any).
 - Features:
-    - Database initialization and seeding with a default campaign ("YSB Game").
+    - Database initialization and seeding with a default campaign ("YSB Game") in the pre-filled "YSB" database.
     - Endpoint `GET /campaigns/<id>`: Retrieves campaign and its available prizes.
-    - Endpoint `POST /campaigns/<id>/play`: 
+
         - Validates player identity via phone number.
         - Checks if the player has already participated in the campaign.
         - Performs a random draw based on prize probabilities.
@@ -53,5 +53,7 @@ To further enhance the platform, the following features are planned for future d
     - Tools for administrators to populate and manage prize inventories.
 - **Security & Access**:
     - Integration of third-party authentication (OAuth2/OpenID Connect) for secure user and admin authorization.
+- **Frontend Enhancements**:
+    - Implementation of strict input validation for phone numbers to prevent non-numeric characters.
 
 
