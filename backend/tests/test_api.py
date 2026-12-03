@@ -8,21 +8,19 @@ class TestAPI(unittest.TestCase):
         self.app.testing = True
 
     def test_get_campaign_success(self):
-        # Test getting campaign 1 (should exist from db_initialization)
+        # Verify campaign details are returned correctly
         response = self.app.get('/campaigns/1')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.data)
-        # In endpoints.py, return is jsonify({"campaign": campaign[1], ...})
-        # So data['campaign'] is already the string name, not a tuple.
         self.assertEqual(data['campaign'], "YSB Game")
 
     def test_get_campaign_not_found(self):
-        # Test getting a non-existent campaign
+        # Verify 404 error for non-existent campaigns
         response = self.app.get('/campaigns/999')
         self.assertEqual(response.status_code, 404)
 
     def test_play_success(self):
-        # Test playing with a new phone number
+        # Verify participation process for new players
         payload = {"name": "Test Player", "phone": "999999999"}
         response = self.app.post('/campaigns/1/play', 
                                  data=json.dumps(payload), 
@@ -30,16 +28,15 @@ class TestAPI(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.data)
         self.assertIn('result', data)
-        self.assertIn(data['result'], ['won', 'lost','already'])
+        self.assertIn(data['result'], ['won', 'lost'])
 
     def test_play_already_played(self):
-        # First play
+        # Verify restriction on duplicate daily participation
         payload = {"name": "Player 1", "phone": "111222333"}
         self.app.post('/campaigns/1/play', 
                      data=json.dumps(payload), 
                      content_type='application/json')
         
-        # Second play with same phone
         response = self.app.post('/campaigns/1/play', 
                                  data=json.dumps(payload), 
                                  content_type='application/json')
@@ -48,7 +45,7 @@ class TestAPI(unittest.TestCase):
         self.assertEqual(data['result'], "already")
 
     def test_get_stats(self):
-        # Test stats endpoint
+        # Verify campaign statistics are returned correctly
         response = self.app.get('/campaigns/1/stats')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.data)
