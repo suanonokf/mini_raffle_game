@@ -1,8 +1,10 @@
 import random
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from .db_initialization import DatabaseInitialization
 
 app = Flask(__name__)
+CORS(app)
 
 @app.get("/campaigns/<int:campaign_id>")
 def get_campaign(campaign_id):
@@ -27,7 +29,7 @@ def play(campaign_id):
     
     already = db.get_already_played(campaign_id,phone)
     if already:
-        return jsonify({"error":"You have already played today"})
+        return jsonify({"result":"already"})
 
     prizes = db.get_prizes_details(campaign_id)
 

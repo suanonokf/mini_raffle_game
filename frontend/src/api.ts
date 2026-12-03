@@ -1,4 +1,4 @@
-export type PlayResult= {result:'won';prize:string} |{result:'lost'}
+export type PlayResult= {result:'won';prize:string} |{result:'lost'} |{result:'already'}
 
 export async function play(
   campaignId: number,
