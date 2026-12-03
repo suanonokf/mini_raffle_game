@@ -27,7 +27,7 @@ class DatabaseInitialization:
                 CREATE TABLE IF NOT EXISTS players(
                 player_id INTEGER PRIMARY KEY,
                 name TEXT NOT NULL,
-                phone_number TEXT UNIQUE NOT NULL,
+                phone_number TEXT  NOT NULL,
                 campaign_id INTEGER  NOT NULL REFERENCES campaigns(campaign_id),
                 prize_id INTEGER REFERENCES prizes(prize_id),
                 played_on TEXT NOT NULL DEFAULT (date('now'))

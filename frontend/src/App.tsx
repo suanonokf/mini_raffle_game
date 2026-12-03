@@ -1,26 +1,56 @@
-import React from 'react';
+import React, { useState } from 'react';
 import logo from './logo.svg';
 import './App.css';
+import { play, type PlayResult } from "./api";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const [name,setName] = useState("")
+  const[phone,setPhone] = useState("")
+  const[error,setError] = useState("")
+  const[loading,setLoading] = useState(false)
+  const[result,setResult] = useState<PlayResult|null>(null)
+
+  async function formHandler(e: React.FormEvent){
+    e.preventDefault()
+    setLoading(true)
+    setError("")
+
+    try{
+      setResult(await play(1,name,phone))
+      setLoading(false)
+    }catch(error){
+      setError("An error occured")
+    }
+    finally{
+      setLoading(true)
+    }
+  }
+
+  return(
+    <form 
+    onSubmit={formHandler}
+    >
+      <input 
+      type="text" 
+      placeholder='Name'
+      value={name}
+      onChange={(e)=>setName(e.target.value)}
+      required
+      />
+      <input type="text" 
+      placeholder='Phone Number'
+      value={phone}
+      onChange={(e)=>setPhone(e.target.value)}
+      required
+      />
+      <button type='submit' disabled={loading}>
+        {loading?"Playing....":"Play"}
+      </button>
+      {error && <p style={{color:"red"}}>{error}</p>}
+      {result?.result=='won' && <p>Congratulations,you won a {result.prize} !</p>}
+      {result?.result=='lost' && <p>Sorry you lost, try again tomorrow</p>}
+    </form>
+  )
 }
 
 export default App;
