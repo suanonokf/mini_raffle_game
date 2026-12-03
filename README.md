@@ -44,3 +44,14 @@ A responsive single-screen React application that includes:
 - Real-time result feedback (Win/Loss/Already played).
 - Modern UI with a blue-green and blue-violet color palette.
 
+## Future Roadmap
+
+To further enhance the platform, the following features are planned for future development:
+- **Administrative Suite**:
+    - Secure administrator account creation and authentication.
+    - Management endpoints to create and configure new campaigns.
+    - Tools for administrators to populate and manage prize inventories.
+- **Security & Access**:
+    - Integration of third-party authentication (OAuth2/OpenID Connect) for secure user and admin authorization.
+
+
