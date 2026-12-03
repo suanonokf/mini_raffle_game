@@ -5,12 +5,23 @@ A simple raffle system where players can participate in campaigns to win prizes.
 ## Technical Choices
 - Backend: Python with Flask
 - Database: SQLite
-- Frontend: Not yet implemented
+- Frontend: React (TypeScript)
 
-## Current Progress
+## How to Run
+To start the project, run the following commands in two separate terminals:
+
+**Backend:**
+```bash
+python -m backend.endpoints
+```
+
+**Frontend:**
+```bash
+npm start
+```
 
 ### Backend
-The backend is partially implemented and includes:
+The backend is fully implemented and includes:
 - Database Schema:
     - `campaigns`: Stores campaign information.
     - `prizes`: Stores prizes associated with campaigns, including stock and gain probability.
@@ -23,8 +34,13 @@ The backend is partially implemented and includes:
         - Checks if the player has already participated in the campaign.
         - Performs a random draw based on prize probabilities.
         - Updates prize stock and records the player's result upon winning.
+    - Endpoint `GET /campaigns/<id>/stats`: Provides real-time stats on participations and remaining stock.
 
-## Pending Tasks
-- Implement the daily participation limit (currently it is a strict one-time limit per campaign).
-- Implement the campaign statistics endpoint (number of participations, gains, and remaining stock).
-- Develop the frontend single-screen interface for players to enter details and play.
+### Frontend
+A responsive single-screen React application that includes:
+- Dynamic campaign title fetched from the backend.
+- Live prize banner showing available lots and remaining stock.
+- User participation form (Name, Phone Number).
+- Real-time result feedback (Win/Loss/Already played).
+- Modern UI with a blue-green and blue-violet color palette.
+
